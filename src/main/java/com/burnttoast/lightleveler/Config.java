@@ -16,7 +16,7 @@ public class Config {
             .defineInRange("blockLightModifier", 0.0, -Double.MAX_VALUE, Double.MAX_VALUE);
 
     public static final ModConfigSpec.DoubleValue SKY_LIGHT_MODIFIER = BUILDER
-            .comment("he number that modifies sky light level")
+            .comment("The number that modifies sky light level")
             .defineInRange("skyLightScaler", 1.0, 0.0, Double.MAX_VALUE);
 
     static final ModConfigSpec SPEC = BUILDER.build();
