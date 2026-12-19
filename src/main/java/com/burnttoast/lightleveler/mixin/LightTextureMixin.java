@@ -107,8 +107,12 @@ public abstract class LightTextureMixin {
                             clampColor(vector3f1);
                         } else {
                             Vector3f vector3f2 = new Vector3f(vector3f).mul(f8);
+                            float offset = getBrightness(clientlevel.dimensionType(), i) * f1;
+                            if(getBrightness(clientlevel.dimensionType(), i) * f1 >= 0){
+                                offset=0;
+                            }
                             vector3f1.add(vector3f2);
-                            vector3f1.lerp(new Vector3f(0.75F, 0.75F, 0.75F), 0.04F);
+                            vector3f1.lerp(new Vector3f(0.75F+offset, 0.75F+offset, 0.75F+offset), 0.04F);
                             if (this.renderer.getDarkenWorldAmount(partialTicks) > 0.0F) {
                                 float f12 = this.renderer.getDarkenWorldAmount(partialTicks);
                                 Vector3f vector3f3 = new Vector3f(vector3f1).mul(0.7F, 0.6F, 0.6F);
@@ -146,6 +150,8 @@ public abstract class LightTextureMixin {
                         int l = (int) vector3f1.y();
                         int i1 = (int) vector3f1.z();
                         this.lightPixels.setPixelRGBA(j, i, 0xFF000000 | i1 << 16 | l << 8 | k);
+
+
                     }
                 }
 
