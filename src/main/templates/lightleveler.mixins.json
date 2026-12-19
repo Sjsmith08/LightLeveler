@@ -4,7 +4,8 @@
   "package": "com.burnttoast.lightleveler.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ClientLevelMixin"
+    "ClientLevelMixin",
+    "LightTextureMixin"
   ],
   "server": [],
   "injectors": {
