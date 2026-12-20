@@ -74,6 +74,6 @@ public class ClientLevelMixin {
         f1 = 1.0F - f1;
         f1 *= 1.0F - level.getRainLevel(partialTick) * 5.0F / 16.0F;
         f1 *= 1.0F - level.getThunderLevel(partialTick) * 5.0F / 16.0F;
-       cir.setReturnValue((float) (f1 * 0.8F + 0.2F + (Config.BLOCK_LIGHT_MODIFIER.get()/100.0)));
+       cir.setReturnValue(Math.clamp((float) (f1 * 0.8F + 0.2F + (Config.BLOCK_LIGHT_MODIFIER.get()/100.0)),0,100));
     }
 }
